@@ -89,8 +89,8 @@ export function writeChecklistPdf(slug, stream) {
   doc.lineWidth(0.5).strokeColor(LINE).moveTo(left, y).lineTo(left + width, y).stroke();
   doc.moveDown(0.6);
   doc.font('Helvetica').fontSize(8.5).fillColor(MUTED).text(
-    'The applicable standards and test programme for your product are confirmed during the ESC feasibility assessment and by the certification body. ' +
-      'This checklist is guidance and does not replace the requirements of the certification body. ESC is an independent consulting partner, not a certification body.',
+    'The certification programme and the standards that apply to your product are confirmed by DVGW CERT GmbH. ' +
+      'This checklist is guidance and does not replace the requirements of the certification body. ESC is the official agent of DVGW CERT GmbH in India; certificates are issued solely by DVGW CERT GmbH.',
     left,
     doc.y,
     { width },

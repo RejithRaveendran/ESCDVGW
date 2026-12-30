@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight, Lock, Mail, MapPin, Menu, Phone, X } from 'lucide-react';
-import { COMPANY, CATEGORIES } from '@/content';
+import { COMPANY } from '@/content';
 import { cn } from '@/lib/api';
 
 export function Logo({ inverted = false, className, badge = true }: { inverted?: boolean; className?: string; badge?: boolean }) {
   return (
-    <Link to="/" className={cn('group inline-flex items-center gap-2.5', className)} aria-label="ESC Utility Services – Certification & German Market Access – Home">
+    <Link to="/" className={cn('group inline-flex items-center gap-2.5', className)} aria-label="ESC Utility Services – Certification & European Market Access – Home">
       <span className="font-display text-[1.75rem] font-extrabold leading-none tracking-[-0.04em] text-red">ESC</span>
       <span className={cn('border-l pl-2.5 font-display text-[0.8rem] font-semibold leading-[1.1] tracking-tight', inverted ? 'border-white/25 text-white' : 'border-navy/15 text-navy')}>
         Utility
@@ -28,9 +28,10 @@ export function Logo({ inverted = false, className, badge = true }: { inverted?:
 const LINKS = [
   { to: '/', label: 'Home', end: true },
   { to: '/about', label: 'About' },
-  { to: '/dvgw-certification', label: 'DVGW Certification' },
-  { to: '/certification-requirements', label: 'Requirements' },
+  { to: '/dvgw-certification', label: 'DVGW CERT' },
   { to: '/services', label: 'Services' },
+  { to: '/market-access', label: 'Market Access' },
+  { to: '/certification-requirements', label: 'Requirements' },
   { to: '/certification-process', label: 'Process' },
   { to: '/resources', label: 'Resources' },
   { to: '/faq', label: 'FAQ' },
@@ -64,8 +65,9 @@ function Navbar() {
       {/* Utility bar: ties this division to the ESC corporate site */}
       <div className="hidden bg-navy text-[0.78rem] text-white/70 md:block">
         <div className="container-site flex h-9 items-center justify-between">
-          <p>
-            A division of <span className="font-semibold text-white">{COMPANY.name}</span>
+          <p className="truncate">
+            <span className="font-semibold text-white">Official agent of DVGW CERT GmbH in India</span>
+            <span className="hidden md:inline"> · A division of {COMPANY.name}</span>
           </p>
           <div className="flex items-center gap-6">
             <a href={`tel:${COMPANY.phone.replace(/[^+\d]/g, '')}`} className="inline-flex items-center gap-1.5 hover:text-white">
@@ -93,7 +95,7 @@ function Navbar() {
                 <li key={l.to}>
                   <NavLink
                     to={l.to}
-                    className={({ isActive }) => cn('relative block px-2.5 py-2 text-[0.84rem] font-medium transition-colors 2xl:px-3.5', isActive ? 'text-navy' : 'text-navy/70 hover:text-navy')}
+                    className={({ isActive }) => cn('relative block whitespace-nowrap px-2.5 py-2 text-[0.84rem] font-medium transition-colors 2xl:px-3.5', isActive ? 'text-navy' : 'text-navy/70 hover:text-navy')}
                   >
                     {({ isActive }) => (
                       <>
@@ -107,8 +109,8 @@ function Navbar() {
             </ul>
           </nav>
           <div className="hidden xl:block">
-            <Link to="/contact" className="btn-primary py-2.5">
-              Request Consultation
+            <Link to="/contact?type=assessment" className="btn-primary whitespace-nowrap py-2.5">
+              Start Enquiry
               <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
@@ -140,8 +142,8 @@ function Navbar() {
                 ))}
               </ul>
               <div className="mt-8 grid gap-3">
-                <Link to="/contact" className="btn-primary">
-                  Request Consultation
+                <Link to="/contact?type=assessment" className="btn-primary">
+                  Start Certification Enquiry
                 </Link>
                 <Link to="/portal" className="btn-secondary">
                   <Lock className="h-4 w-4" /> Client Portal
@@ -176,7 +178,7 @@ function Footer() {
         <div className="lg:col-span-4">
           <Logo inverted />
           <p className="mt-5 max-w-xs text-sm leading-relaxed">
-            Your trusted partner for DVGW certification and German market access. A division of {COMPANY.name}.
+            Official agent of DVGW CERT GmbH in India – your local point of contact for gas and drinking-water product certification. A division of {COMPANY.name}.
           </p>
           <ul className="mt-8 space-y-3 text-sm">
             <li className="flex gap-3">
@@ -213,8 +215,11 @@ function Footer() {
         </div>
         <div className="lg:col-span-3">
           {col('Certification', [
-            ['/dvgw-certification', 'What is DVGW?'],
-            ...CATEGORIES.slice(0, 6).map((c) => [`/certification-requirements/${c.slug}`, `${c.name} requirements`] as [string, string]),
+            ['/dvgw-certification', 'About DVGW CERT'],
+            ['/services#gas', 'Gas product certification'],
+            ['/services#water', 'Drinking-water product certification'],
+            ['/market-access', 'European market access'],
+            ['/certification-requirements', 'Product requirements'],
           ])}
         </div>
         <div className="lg:col-span-3">
@@ -250,10 +255,12 @@ function Footer() {
 }
 
 export function PublicLayout() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
+    const el = hash ? document.getElementById(decodeURIComponent(hash.slice(1))) : null;
+    if (el) el.scrollIntoView();
+    else window.scrollTo(0, 0);
+  }, [pathname, hash]);
   return (
     <>
       <Navbar />

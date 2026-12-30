@@ -6,8 +6,8 @@ import { api, ApiError, cn } from '@/lib/api';
 type Kind = 'consultation' | 'assessment';
 type Values = Record<string, string>;
 
-const STATUSES = ['Not started – exploring options', 'Preparing documentation', 'Testing in progress', 'Certified for another market (e.g. BIS, WRAS, ACS)', 'DVGW certified – need extension or renewal'];
-const MARKETS = ['Germany', 'Germany and Austria / Switzerland', 'European Union', 'Not decided yet'];
+const STATUSES = ['Not started – exploring options', 'Preparing documentation', 'Testing in progress', 'Certified for another market (e.g. BIS, WRAS, ACS)', 'DVGW CERT certified – need extension or renewal'];
+const MARKETS = ['European Union', 'Germany', 'Germany and Austria / Switzerland', 'Not decided yet'];
 
 const REQUIRED: Record<string, string> = {
   companyName: 'Please enter your company name',
@@ -57,8 +57,8 @@ export function InquiryForm({ initialKind = 'consultation', compact = false }: {
         <CheckCircle2 className="h-10 w-10 text-success" aria-hidden />
         <h3 className="text-h3">Thank you. We have received your request.</h3>
         <p className="text-muted">
-          Your reference number is <strong className="text-navy">{state.ref}</strong>. An ESC certification consultant will contact you within two working days to discuss your
-          {kind === 'assessment' ? ' certification assessment' : ' consultation'}.
+          Your reference number is <strong className="text-navy">{state.ref}</strong>. ESC will contact you within two working days to discuss your
+          {kind === 'assessment' ? ' certification enquiry' : ' question'}.
         </p>
         <button type="button" className="btn-secondary" onClick={() => setState({ status: 'idle' })}>
           Send another request
@@ -111,8 +111,8 @@ export function InquiryForm({ initialKind = 'consultation', compact = false }: {
         <div className="mt-1 grid grid-cols-2 gap-1 rounded-btn bg-surface p-1">
           {(
             [
-              ['consultation', 'Request consultation'],
-              ['assessment', 'Get certification assessment'],
+              ['assessment', 'Start a certification enquiry'],
+              ['consultation', 'Ask a general question'],
             ] as [Kind, string][]
           ).map(([k, l]) => (
             <label key={k} className={cn('cursor-pointer rounded-[5px] px-3 py-2 text-center text-sm font-semibold transition-colors', kind === k ? 'bg-white text-navy shadow-card' : 'text-muted hover:text-navy')}>
@@ -156,7 +156,7 @@ export function InquiryForm({ initialKind = 'consultation', compact = false }: {
         <p className="max-w-sm text-xs text-muted">We use your details only to respond to this request. Fields marked * are required.</p>
         <button type="submit" className="btn-primary px-7" disabled={state.status === 'sending'}>
           {state.status === 'sending' ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
-          {kind === 'assessment' ? 'Request assessment' : 'Request consultation'}
+          {kind === 'assessment' ? 'Send certification enquiry' : 'Send question'}
         </button>
       </div>
     </form>

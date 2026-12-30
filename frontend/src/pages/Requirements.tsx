@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, Navigate, useParams, useSearchParams } from 'react-router-dom';
 import { AlertTriangle, ArrowRight, CalendarClock, Download, FileText, ListChecks, Printer, Search, X } from 'lucide-react';
-import { CATEGORIES, COMMON_DOCUMENTS, type Category } from '@/content';
+import { CATEGORIES, SECTORS, COMMON_DOCUMENTS, type Category } from '@/content';
 import { cn } from '@/lib/api';
 import { CheckList, CtaBand, Disclaimer, PageHero, Reveal, SectionHeading, Seo } from '@/components/ui';
 
@@ -82,7 +82,7 @@ export default function Requirements() {
               <p className="mt-4 text-body">
                 Nothing found. Try another term, or{' '}
                 <Link to="/contact?type=assessment" className="font-semibold text-red hover:underline">
-                  ask our consultants
+                  ask ESC
                 </Link>
                 .
               </p>
@@ -109,27 +109,33 @@ export default function Requirements() {
       <section className="section">
         <div className="container-site">
           <SectionHeading eyebrow="Browse by category" title="Choose your product category" />
-          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {CATEGORIES.map((c, i) => (
-              <Reveal key={c.slug} delay={(i % 3) * 80}>
-                <Link to={`/certification-requirements/${c.slug}`} className="card group flex h-full flex-col overflow-hidden transition-shadow hover:shadow-lift">
-                  <div className="aspect-[16/9] overflow-hidden bg-line">
-                    <img src={c.image} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
-                  </div>
-                  <div className="flex flex-1 flex-col p-6">
-                    <h3 className="text-lg">{c.name}</h3>
-                    <p className="mt-2 text-sm text-muted">{c.summary}</p>
-                    <div className="mt-auto flex items-center justify-between pt-5 text-xs text-muted">
-                      <span>
-                        {COMMON_DOCUMENTS.length + c.extraDocuments.length} documents · {c.standards.length} standards
-                      </span>
-                      <ArrowRight className="h-4 w-4 text-red transition-transform group-hover:translate-x-1" />
-                    </div>
-                  </div>
-                </Link>
-              </Reveal>
-            ))}
-          </div>
+          {SECTORS.map((sec) => (
+            <div key={sec.key} id={sec.key} className="mt-12 scroll-mt-28">
+              <div className="flex flex-wrap items-end justify-between gap-3 border-b border-line pb-4">
+                <div>
+                  <p className="eyebrow">{sec.reference}</p>
+                  <h3 className="mt-2 text-h3">{sec.title}</h3>
+                </div>
+                <p className="text-sm text-muted">{sec.services.map((x) => x.title).join(' · ')}</p>
+              </div>
+              <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                {CATEGORIES.filter((c) => c.sector === sec.key).map((c, i) => (
+                  <Reveal key={c.slug} delay={(i % 3) * 80}>
+                    <Link to={`/certification-requirements/${c.slug}`} className="card group flex h-full flex-col p-6 transition-shadow hover:shadow-lift">
+                      <h4 className="font-display text-lg font-bold text-navy">{c.name}</h4>
+                      <p className="mt-2 text-sm text-muted">{c.summary}</p>
+                      <div className="mt-auto flex items-center justify-between pt-5 text-xs text-muted">
+                        <span>
+                          {COMMON_DOCUMENTS.length + c.extraDocuments.length} documents · {c.standards.length} standards
+                        </span>
+                        <ArrowRight className="h-4 w-4 text-red transition-transform group-hover:translate-x-1" />
+                      </div>
+                    </Link>
+                  </Reveal>
+                ))}
+              </div>
+            </div>
+          ))}
         </div>
       </section>
 
@@ -159,7 +165,7 @@ export default function Requirements() {
           </ol>
         </div>
       </section>
-      <CtaBand title="Not sure which requirements apply to your product?" text="Our certification readiness assessment maps your exact product range to the applicable rules and standards." primary={{ label: 'Get Certification Assessment', to: '/contact?type=assessment' }} secondary={null} />
+      <CtaBand title="Not sure which requirements apply to your product?" text="Send us your product range. Together with DVGW CERT, ESC clarifies the applicable certification and standards." primary={{ label: 'Start Certification Enquiry', to: '/contact?type=assessment' }} secondary={null} />
     </>
   );
 }
@@ -207,8 +213,8 @@ export function RequirementDetail() {
       <Seo title={`${cat.name} – DVGW Certification Requirements`} description={`Documents, standards, preparation guide and common mistakes for DVGW certification of ${cat.name.toLowerCase()}. ${cat.summary}`} />
       <PageHero
         crumbs={[{ label: 'Certification requirements', to: '/certification-requirements' }, { label: cat.name }]}
-        eyebrow="Product certification requirements"
-        title={`${cat.name}: DVGW certification requirements`}
+        eyebrow={`${SECTORS.find((x) => x.key === cat.sector)?.reference ?? 'DVGW CERT'} · Product certification requirements`}
+        title={`${cat.name}: DVGW CERT certification requirements`}
         text={cat.summary}
         image={cat.image}
       >
@@ -351,9 +357,9 @@ export function RequirementDetail() {
             <aside className="space-y-6">
               <div className="rounded-card bg-navy p-6 text-white">
                 <h2 className="text-lg text-white">Need help preparing?</h2>
-                <p className="mt-2 text-sm text-white/70">Our consultants review your documents and close gaps before anything goes to the laboratory.</p>
+                <p className="mt-2 text-sm text-white/70">ESC, as your local point of contact, explains what DVGW CERT expects and checks your documents are complete before anything goes to the laboratory.</p>
                 <Link to="/contact?type=assessment" className="btn-primary mt-5 w-full">
-                  Get assessment
+                  Start enquiry
                 </Link>
               </div>
               <nav aria-label="Other categories" className="card p-6">

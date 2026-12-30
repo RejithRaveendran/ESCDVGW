@@ -1,32 +1,27 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, Award, BadgeCheck, Download, FileCheck2, Globe2, Handshake, Languages, Mail, MapPin, Phone, ShieldCheck, Store, Target, Users } from 'lucide-react';
-import { CATEGORIES, COMMON_DOCUMENTS, COMPANY, FAQS, INDUSTRIES } from '@/content';
-import { CheckList, IconTile, Reveal, SectionHeading, Seo } from '@/components/ui';
-import { FaqList, IntermediaryDiagram, ProcessStrip, ProductFinder } from '@/components/blocks';
+import { ArrowRight, Award, BadgeCheck, Clock3, Download, Globe2, Handshake, Languages, Mail, MapPin, Phone, Users } from 'lucide-react';
+import { CATEGORIES, COMMON_DOCUMENTS, COMPANY, FAQS, INDUSTRIES, MARKET_ACCESS, SECTORS } from '@/content';
+import { Reveal, SectionHeading, Seo } from '@/components/ui';
+import { FaqList, IntermediaryDiagram, ProcessStrip, ProductFinder, RolesPanel, SectorCards } from '@/components/blocks';
 import { InquiryForm } from '@/components/InquiryForm';
 
-const WHY_DVGW = [
-  { icon: Store, title: 'Access to German buyers', text: 'German utilities, wholesalers and installers expect DVGW-certified products. Without certification, most doors stay closed.' },
-  { icon: FileCheck2, title: 'Tender eligibility', text: 'Public and municipal tenders in the water sector routinely require proof of conformity with DVGW rules.' },
-  { icon: ShieldCheck, title: 'Proof of safety & hygiene', text: 'Certification shows that your product is safe, reliable and suitable for contact with drinking water under German rules.' },
-  { icon: Globe2, title: 'Recognition across Europe', text: 'The DVGW mark is widely respected in Austria, Switzerland and other EU markets, which supports wider European expansion.' },
+const WHY_LOCAL = [
+  { icon: Handshake, title: 'One local contact', text: 'A single contact in India for all questions about DVGW CERT product certification, from first enquiry to certificate.' },
+  { icon: Clock3, title: 'Your time zone', text: 'Fast answers during Indian business hours, without waiting for replies from Europe.' },
+  { icon: Languages, title: 'Indo-German team', text: 'We work in English, German and Indian languages, and understand both manufacturing cultures.' },
+  { icon: Users, title: 'Local coordination', text: 'Samples, shipping and factory inspections in India are organised locally by ESC.' },
+  { icon: Award, title: 'Certified information security', text: 'ESC is ISO/IEC 27001:2022 certified. Your drawings and test data are protected.' },
+  { icon: BadgeCheck, title: 'Transparent progress', text: 'Track milestones, pending actions, inspections and documents in the secure ESC client portal.' },
 ];
 
-const WHY_ESC = [
-  { icon: Handshake, title: 'One accountable partner', text: 'A single point of contact between your factory and the German certification body and laboratories.' },
-  { icon: Languages, title: 'Indo-German team', text: 'We work in English, German and Indian languages, and understand both manufacturing cultures.' },
-  { icon: Target, title: 'Preparation that prevents re-tests', text: 'Gap analysis and pre-testing before samples leave India save months and laboratory fees.' },
-  { icon: Users, title: 'Utility-sector experience', text: 'Years of work for German water utilities. We know what your buyers expect.' },
-  { icon: Award, title: 'Certified information security', text: 'ESC is ISO/IEC 27001:2022 certified. Your drawings and test data are protected.' },
-  { icon: BadgeCheck, title: 'Transparent progress', text: 'Track milestones, pending actions, audits and documents in the secure ESC client portal.' },
-];
+const HOME_FAQS = ["What is ESC's relationship with DVGW CERT?", 'Which certification services are available?', 'How does certification support European market access?', 'How long does certification take?', 'What documents are required?', 'How can ESC help?'];
 
 export default function Home() {
   return (
     <>
       <Seo
-        title="DVGW Certification & German Market Access for Indian Manufacturers"
-        description="ESC Utility Services helps Indian manufacturers of valves, pipes, fittings, pumps, water meters and water treatment equipment achieve DVGW certification and enter the German market."
+        title="DVGW CERT Product Certification in India – Official Agent"
+        description="ESC Utility Services is the official agent of DVGW CERT GmbH in India: the local point of contact for Indian manufacturers seeking product certification for gas-related products and products in contact with drinking water, and access to the European market."
         path="/"
       />
 
@@ -34,24 +29,24 @@ export default function Home() {
       <section className="relative overflow-hidden bg-white">
         <div className="container-site grid items-center gap-12 pt-12 pb-16 md:pt-16 md:pb-24 lg:grid-cols-[1.05fr_1fr]">
           <div>
-            <p className="eyebrow">DVGW Certification · German Market Access</p>
-            <h1 className="mt-5 text-[2.25rem] leading-[1.08] tracking-tight md:text-display">Helping Indian Manufacturers Achieve DVGW Certification and Enter the German Market</h1>
+            <p className="eyebrow">Official agent of DVGW CERT GmbH in India</p>
+            <h1 className="mt-5 text-[2.25rem] leading-[1.08] tracking-tight md:text-display">Your Local Point of Contact for DVGW CERT Product Certification</h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
-              ESC guides manufacturers through documentation, testing, audits and certification requirements for successful access to Germany and Europe.
+              ESC supports Indian manufacturers of gas-related products and products in contact with drinking water on their way to certification by DVGW CERT GmbH, and to access to the European market.
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
-              <Link to="/contact" className="btn-primary px-7 py-3.5">
-                Request Consultation <ArrowRight className="h-4 w-4" />
+              <Link to="/contact?type=assessment" className="btn-primary px-7 py-3.5">
+                Start Certification Enquiry <ArrowRight className="h-4 w-4" />
               </Link>
-              <Link to="/contact?type=assessment" className="btn-secondary px-7 py-3.5">
-                Get Certification Assessment
+              <Link to="/services" className="btn-secondary px-7 py-3.5">
+                Certification Services
               </Link>
             </div>
             <dl className="mt-12 grid max-w-lg grid-cols-3 gap-6 border-t border-line pt-8">
               {[
-                ['10', 'managed certification stages'],
-                ['6', 'product categories covered'],
-                ['ISO 27001', 'certified information security'],
+                ['2', 'certification areas: gas and drinking water'],
+                [String(CATEGORIES.length), 'product categories covered'],
+                ['EU', 'market access, with Germany as a key market'],
               ].map(([v, l]) => (
                 <div key={l}>
                   <dt className="sr-only">{l}</dt>
@@ -67,116 +62,91 @@ export default function Home() {
               <div className="absolute bottom-0 left-0 h-1.5 w-28 bg-red" aria-hidden />
             </div>
             <div className="card absolute -bottom-6 left-4 right-4 p-5 shadow-lift sm:left-auto sm:right-6 sm:w-80">
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-red">Your route to Germany</p>
-              <p className="mt-2 font-display text-base font-bold leading-snug text-navy">From first assessment to certificate, coordinated by one partner.</p>
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-red">ESC &amp; DVGW CERT</p>
+              <p className="mt-2 font-display text-base font-bold leading-snug text-navy">ESC is your local contact. DVGW CERT GmbH is the certification body.</p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ------------------------------------------------------------ what is DVGW + finder */}
+      {/* ------------------------------------------------------------ 1. who is ESC + relationship */}
       <section className="bg-surface section">
-        <div className="container-site grid items-start gap-12 lg:grid-cols-2">
-          <Reveal>
-            <SectionHeading eyebrow="What is DVGW?" title="Germany's benchmark for drinking-water products" />
-            <p className="mt-5 text-body">
-              DVGW, the German technical and scientific association, sets the technical rules that German water utilities follow. Its certification shows that a product meets these rules and the related
-              European standards, including strict hygiene requirements for drinking water.
-            </p>
-            <p className="mt-4 text-body">For Indian manufacturers, DVGW certification is often the key requirement for selling valves, pipes, fittings, pumps or meters in Germany.</p>
-            <Link to="/dvgw-certification" className="link-arrow mt-6">
-              Learn more about DVGW certification <ArrowRight className="h-4 w-4" />
-            </Link>
-          </Reveal>
-          <Reveal delay={120}>
-            <ProductFinder />
-          </Reveal>
-        </div>
-      </section>
-
-      {/* ------------------------------------------------------------ why DVGW matters */}
-      <section className="section">
-        <div className="container-site">
-          <div className="grid items-end gap-8 lg:grid-cols-2">
-            <SectionHeading eyebrow="Why DVGW certification matters" title="Certification is the entry ticket to the German market" />
-            <p className="text-muted lg:pb-1">
-              Germany is Europe's largest market for water infrastructure. Its buyers are standards-driven and loyal, and they rarely look at uncertified products.
-            </p>
-          </div>
-          <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-            {WHY_DVGW.map((w, i) => (
-              <Reveal key={w.title} delay={i * 80} className="card p-7">
-                <IconTile icon={w.icon} />
-                <h3 className="mt-5 text-lg">{w.title}</h3>
-                <p className="mt-2 text-sm text-muted">{w.text}</p>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ------------------------------------------------------------ industries */}
-      <section className="bg-surface section">
-        <div className="container-site">
-          <SectionHeading eyebrow="Industries we serve" title="Built for manufacturers of water infrastructure products" />
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {CATEGORIES.map((c, i) => (
-              <Reveal key={c.slug} delay={(i % 3) * 80}>
-                <Link to={`/certification-requirements/${c.slug}`} className="card group block overflow-hidden transition-shadow hover:shadow-lift">
-                  <div className="relative aspect-[16/9] overflow-hidden bg-line">
-                    <img src={c.image} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-700 ease-(--ease-premium) group-hover:scale-[1.03]" />
-                  </div>
-                  <div className="p-6">
-                    <h3 className="text-lg">{c.name} manufacturers</h3>
-                    <p className="mt-2 line-clamp-2 text-sm text-muted">{c.summary}</p>
-                    <span className="link-arrow mt-4">
-                      View requirements <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                    </span>
-                  </div>
-                </Link>
-              </Reveal>
-            ))}
-          </div>
-          <div className="mt-10 flex flex-wrap gap-2">
-            {INDUSTRIES.slice(5).map((i) => (
-              <span key={i.key} className="badge border border-line-strong bg-white px-3.5 py-1.5 text-sm text-navy">
-                {i.title}
-              </span>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ------------------------------------------------------------ certification journey */}
-      <section className="section">
         <div className="container-site">
           <SectionHeading
-            align="center"
-            eyebrow="Certification journey"
-            title="ESC is the bridge between your factory and Germany"
-            text="We act as your strategic intermediary. You focus on manufacturing, and we handle interpretation, preparation and coordination with German certification bodies and laboratories."
+            eyebrow="ESC and DVGW CERT"
+            title="Who we are and how we work with DVGW CERT"
+            text="ESC Utility Services Pvt. Ltd. is the official agent of DVGW CERT GmbH in India. We are the local point of contact for Indian manufacturers interested in DVGW CERT's product certification services, while DVGW CERT GmbH remains the certification body."
           />
+          <RolesPanel className="mt-12" />
           <Reveal className="mt-14">
             <IntermediaryDiagram />
           </Reveal>
         </div>
       </section>
 
-      {/* ------------------------------------------------------------ why choose ESC (dark) */}
+      {/* ------------------------------------------------------------ 2. certification services */}
+      <section className="section">
+        <div className="container-site">
+          <div className="grid items-end gap-8 lg:grid-cols-2">
+            <SectionHeading eyebrow="Product certification services" title="Two certification areas through DVGW CERT" />
+            <p className="text-muted lg:pb-1">
+              DVGW CERT GmbH certifies gas-related products and products in contact with drinking water. ESC is your local point of contact for both areas.
+            </p>
+          </div>
+          <SectorCards className="mt-12" />
+        </div>
+      </section>
+
+      {/* ------------------------------------------------------------ 3. market access */}
+      <section className="bg-surface section">
+        <div className="container-site grid gap-12 lg:grid-cols-[1fr_1.3fr]">
+          <div>
+            <SectionHeading eyebrow="Market access" title="How certification supports access to the European market" />
+            <p className="mt-5 text-body">{MARKET_ACCESS.definition}</p>
+            <p className="mt-4 text-body">{MARKET_ACCESS.role}</p>
+            <Link to="/market-access" className="link-arrow mt-6">
+              Learn more about market access <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2">
+            {MARKET_ACCESS.markets.map((m) => (
+              <Reveal key={m.key} className="card p-7">
+                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-red">{m.label}</p>
+                <h3 className="mt-2 flex items-center gap-2 text-lg">
+                  <Globe2 className="h-5 w-5 text-red" aria-hidden /> {m.title}
+                </h3>
+                <p className="mt-3 text-sm text-muted">{m.text}</p>
+              </Reveal>
+            ))}
+            <div className="sm:col-span-2">
+              <ul className="grid gap-2 sm:grid-cols-2">
+                {MARKET_ACCESS.dimensions.map((d) => (
+                  <li key={d.key} className="rounded-card border border-line bg-white px-5 py-4">
+                    <p className="text-sm font-semibold text-navy">{d.title}</p>
+                    <p className="mt-1 text-xs text-muted">{d.text}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ------------------------------------------------------------ 4. benefits of a local point of contact (dark) */}
       <section className="bg-navy section text-white">
         <div className="container-site">
           <div className="grid gap-12 lg:grid-cols-[1fr_2fr]">
             <div>
-              <SectionHeading light eyebrow="Why choose ESC" title="A trusted industry partner with German roots" />
+              <SectionHeading light eyebrow="Why a local point of contact" title="How Indian manufacturers benefit from ESC" />
               <p className="mt-5 text-white/70">
-                ESC Utility Services combines German utility-sector knowledge with a strong engineering team in India. Our certification division builds on that experience.
+                ESC Utility Services combines years of work with German utilities and a team in India. As DVGW CERT's agent, we make the certification process easier to follow for manufacturers in India.
               </p>
               <Link to="/about" className="btn-outline-light mt-8">
                 About ESC <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
             <div className="grid gap-px overflow-hidden rounded-card bg-white/10 sm:grid-cols-2">
-              {WHY_ESC.map((w) => (
+              {WHY_LOCAL.map((w) => (
                 <div key={w.title} className="bg-navy p-7">
                   <w.icon className="h-6 w-6 text-red" strokeWidth={1.7} aria-hidden />
                   <h3 className="mt-4 text-lg text-white">{w.title}</h3>
@@ -188,11 +158,45 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ------------------------------------------------------------ success process */}
+      {/* ------------------------------------------------------------ products + finder */}
       <section className="section">
         <div className="container-site">
+          <div className="grid items-start gap-12 lg:grid-cols-[1.4fr_1fr]">
+            <div>
+              <SectionHeading eyebrow="Industries we serve" title="Products we cover" />
+              {SECTORS.map((sec) => (
+                <div key={sec.key} className="mt-8">
+                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">{sec.title}</p>
+                  <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                    {CATEGORIES.filter((c) => c.sector === sec.key).map((c) => (
+                      <Link key={c.slug} to={`/certification-requirements/${c.slug}`} className="group flex items-center justify-between gap-3 rounded-card border border-line px-5 py-4 hover:border-navy">
+                        <span className="text-sm font-semibold text-navy">{c.name}</span>
+                        <ArrowRight className="h-4 w-4 shrink-0 text-red transition-transform group-hover:translate-x-1" />
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              ))}
+              <div className="mt-8 flex flex-wrap gap-2">
+                {INDUSTRIES.filter((i) => i.group === 'other').map((i) => (
+                  <span key={i.key} className="badge border border-line-strong bg-white px-3.5 py-1.5 text-sm text-navy">
+                    {i.title}
+                  </span>
+                ))}
+              </div>
+            </div>
+            <Reveal delay={120}>
+              <ProductFinder />
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
+      {/* ------------------------------------------------------------ process */}
+      <section className="bg-surface section">
+        <div className="container-site">
           <div className="flex flex-wrap items-end justify-between gap-6">
-            <SectionHeading eyebrow="Certification success process" title="Ten clear stages from first call to German market entry" />
+            <SectionHeading eyebrow="Certification process" title="Ten clear stages from first enquiry to market access" />
             <Link to="/certification-process" className="btn-secondary">
               Explore the full process <ArrowRight className="h-4 w-4" />
             </Link>
@@ -203,27 +207,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ------------------------------------------------------------ industry expertise + documents */}
-      <section className="bg-surface section">
-        <div className="container-site grid items-center gap-14 lg:grid-cols-2">
-          <Reveal className="relative aspect-[4/3] overflow-hidden rounded-media">
-            <img src="/images/pumps.jpg" alt="Modern pump hall in a German waterworks" loading="lazy" className="h-full w-full object-cover" />
-            <div className="absolute bottom-0 left-0 h-1.5 w-24 bg-red" aria-hidden />
-          </Reveal>
-          <Reveal delay={100}>
-            <SectionHeading eyebrow="Industry expertise" title="We speak the language of German water utilities" />
-            <p className="mt-5 text-body">
-              Our understanding of DVGW worksheets, EN standards and drinking-water hygiene rules comes from years of work with the German utility sector. We know what certification bodies look for, and what
-              German buyers expect after the certificate.
-            </p>
-            <CheckList
-              className="mt-6"
-              items={['DVGW worksheets and test specifications', 'EN / DIN product standards', 'UBA hygiene criteria for drinking-water contact', 'Factory production control and audits', 'German-language technical documentation']}
-            />
-          </Reveal>
-        </div>
-      </section>
-
+      {/* ------------------------------------------------------------ documents */}
       <section className="section">
         <div className="container-site">
           <div className="grid gap-12 lg:grid-cols-[1fr_1.4fr]">
@@ -259,7 +243,7 @@ export default function Home() {
               All questions <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
-          <FaqList faqs={FAQS.filter((f) => ['What is DVGW?', 'Who requires DVGW certification?', 'How long does certification take?', 'What documents are required?', 'How much does certification cost?', 'How can ESC help?'].includes(f.q))} />
+          <FaqList faqs={HOME_FAQS.map((q) => FAQS.find((f) => f.q === q)!).filter(Boolean)} />
         </div>
       </section>
 
@@ -267,7 +251,7 @@ export default function Home() {
       <section className="section" id="contact">
         <div className="container-site grid gap-12 lg:grid-cols-[1fr_1.5fr]">
           <div>
-            <SectionHeading eyebrow="Contact" title="Start your certification journey" text="Tell us about your products. We will reply within two working days with a first assessment of the route to certification." />
+            <SectionHeading eyebrow="Contact" title="Talk to your local point of contact" text="Tell us about your products and target markets. We will reply within two working days and explain the certification route with DVGW CERT." />
             <ul className="mt-8 space-y-4 text-sm">
               <li className="flex gap-3">
                 <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-red" aria-hidden />
@@ -293,7 +277,7 @@ export default function Home() {
               </li>
             </ul>
           </div>
-          <InquiryForm compact />
+          <InquiryForm compact initialKind="assessment" />
         </div>
       </section>
     </>

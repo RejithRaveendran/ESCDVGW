@@ -10,6 +10,9 @@ import {
   FileText,
   FlaskConical,
   GanttChart,
+  Globe2,
+  Handshake,
+  MessagesSquare,
   Ruler,
   SearchCheck,
   ShieldCheck,
@@ -17,7 +20,7 @@ import {
 } from 'lucide-react';
 import { cn } from '@/lib/api';
 
-export const SITE_NAME = 'ESC Certification & German Market Access';
+export const SITE_NAME = 'ESC Certification & European Market Access';
 
 /* ------------------------------------------------------------------ SEO */
 export function Seo({ title, description, path, noindex }: { title: string; description: string; path?: string; noindex?: boolean }) {
@@ -147,10 +150,10 @@ export function PageHero({
 
 /* ------------------------------------------------------------------ CTA band */
 export function CtaBand({
-  title = 'Ready to start your DVGW certification journey?',
-  text = 'Tell us about your product. Our consultants will assess your readiness and outline a clear route to the German market.',
-  primary = { label: 'Request Consultation', to: '/contact' },
-  secondary = { label: 'Get Certification Assessment', to: '/contact?type=assessment' },
+  title = 'Ready to certify your products with DVGW CERT?',
+  text = 'Tell us about your product. As the official agent of DVGW CERT GmbH in India, ESC will guide you to the right certification and your route to the European market.',
+  primary = { label: 'Start Certification Enquiry', to: '/contact?type=assessment' },
+  secondary = { label: 'Contact ESC', to: '/contact' },
 }: {
   title?: string;
   text?: string;
@@ -204,6 +207,9 @@ export const SERVICE_ICONS: Record<string, LucideIcon> = {
   ShieldCheck,
   GanttChart,
   BadgeCheck,
+  Handshake,
+  MessagesSquare,
+  Globe2,
 };
 
 export function IconTile({ icon: Icon, className }: { icon: LucideIcon; className?: string }) {
@@ -230,8 +236,8 @@ export function CheckList({ items, className }: { items: string[]; className?: s
 export function Disclaimer({ className }: { className?: string }) {
   return (
     <p className={cn('text-xs leading-relaxed text-muted', className)}>
-      Standards are listed for guidance. The rules and test programme that apply to your product are confirmed during the ESC feasibility assessment and by the certification body. ESC is an independent
-      consulting partner, not a certification body.
+      Standards are listed for guidance. The certification programme and the standards that apply to your product are confirmed by DVGW CERT GmbH. ESC is the official agent of DVGW CERT GmbH in India;
+      certification decisions are taken and certificates are issued solely by DVGW CERT GmbH.
     </p>
   );
 }

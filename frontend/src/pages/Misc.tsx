@@ -10,8 +10,8 @@ export function FaqPage() {
   const groups = [...new Set(FAQS.map((f) => f.group))];
   return (
     <>
-      <Seo title="FAQ – DVGW Certification Questions Answered" description="Answers to common questions: what DVGW is, who needs certification, which products can be certified, how long it takes, which documents are required, costs, and how ESC helps." />
-      <PageHero crumbs={[{ label: 'FAQ' }]} eyebrow="Frequently asked questions" title="Your DVGW certification questions, answered" text="Can't find your question? Our consultants are happy to help." />
+      <Seo title="FAQ – DVGW Certification Questions Answered" description="Answers to common questions: ESC's role as agent of DVGW CERT in India, which certification services are available for gas and drinking-water products, European market access, timelines, documents and costs." />
+      <PageHero crumbs={[{ label: 'FAQ' }]} eyebrow="Frequently asked questions" title="Your DVGW certification questions, answered" text="Can't find your question? ESC, your local point of contact for DVGW CERT, is happy to help." />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -45,7 +45,7 @@ export function FaqPage() {
           </div>
         </div>
       </section>
-      <CtaBand title="Still have questions?" text="Speak to an ESC certification consultant about your product and target market." />
+      <CtaBand title="Still have questions?" text="Speak to ESC, your local point of contact for DVGW CERT product certification, about your product and target market." />
     </>
   );
 }
@@ -56,12 +56,12 @@ export function ContactPage() {
   const kind = params.get('type') === 'assessment' ? 'assessment' : 'consultation';
   return (
     <>
-      <Seo title="Contact – Request a DVGW Consultation or Assessment" description="Contact ESC Utility Services to request a DVGW certification consultation or a certification readiness assessment for your products." />
+      <Seo title="Contact – Start a DVGW CERT Certification Enquiry" description="Contact ESC Utility Services, the official agent of DVGW CERT GmbH in India, about product certification for gas-related products and products in contact with drinking water." />
       <PageHero
         crumbs={[{ label: 'Contact' }]}
         eyebrow="Contact"
-        title={kind === 'assessment' ? 'Get your certification assessment' : 'Request a consultation'}
-        text="Tell us about your company and products. An ESC certification consultant will respond within two working days."
+        title={kind === 'assessment' ? 'Start your certification enquiry' : 'Contact ESC'}
+        text="Tell us about your company, products and target markets. ESC, the official agent of DVGW CERT GmbH in India, will respond within two working days."
       />
       <section className="section !pt-14">
         <div className="container-site grid gap-12 lg:grid-cols-[1.6fr_1fr]">
@@ -102,7 +102,7 @@ export function ContactPage() {
             <div className="rounded-card bg-navy p-7 text-white">
               <h2 className="text-lg text-white">What happens next?</h2>
               <ol className="mt-4 space-y-3 text-sm text-white/75">
-                {['We review your request and product category', 'A consultant calls you for a short scoping discussion', 'You receive a feasibility outline with next steps'].map((s, i) => (
+                {['We review your request and product category', 'An ESC contact person calls you to discuss the applicable certification', 'You receive a feasibility outline with next steps'].map((s, i) => (
                   <li key={s} className="flex gap-3">
                     <span className="font-display font-bold text-red">{i + 1}</span>
                     {s}

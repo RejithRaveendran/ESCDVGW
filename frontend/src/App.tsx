@@ -5,6 +5,7 @@ import Home from './pages/Home';
 import About from './pages/About';
 import Dvgw from './pages/Dvgw';
 import Services from './pages/Services';
+import MarketAccess from './pages/MarketAccess';
 import Process from './pages/Process';
 import Requirements, { RequirementDetail } from './pages/Requirements';
 import Resources, { ResourceDetail } from './pages/Resources';
@@ -33,6 +34,7 @@ export function App() {
               <Route path="certification-requirements" element={<Requirements />} />
               <Route path="certification-requirements/:slug" element={<RequirementDetail />} />
               <Route path="services" element={<Services />} />
+              <Route path="market-access" element={<MarketAccess />} />
               <Route path="certification-process" element={<Process />} />
               <Route path="resources" element={<Resources />} />
               <Route path="resources/:slug" element={<ResourceDetail />} />

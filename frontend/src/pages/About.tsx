@@ -1,24 +1,24 @@
 import { Compass, Eye, Handshake, Scale, ShieldCheck, Users } from 'lucide-react';
 import { TIMELINE } from '@/content';
 import { CheckList, CtaBand, IconTile, PageHero, Reveal, SectionHeading, Seo } from '@/components/ui';
-import { IntermediaryDiagram } from '@/components/blocks';
+import { IntermediaryDiagram, RolesPanel } from '@/components/blocks';
 
 const TRUST = [
   { icon: ShieldCheck, title: 'Confidentiality', text: 'ISO/IEC 27001:2022-certified handling of your drawings, formulations and test data.' },
-  { icon: Scale, title: 'Independence', text: 'We are not a certification body, so we represent your interests throughout the process.' },
-  { icon: Users, title: 'Two cultures, one team', text: 'We bridge Indian manufacturing practice and German expectations every day.' },
+  { icon: Scale, title: 'Clear roles', text: 'ESC is the official agent of DVGW CERT in India. Certification decisions are taken by DVGW CERT GmbH alone.' },
+  { icon: Users, title: 'Local and close', text: 'A contact in your time zone who understands Indian manufacturing and European requirements.' },
   { icon: Handshake, title: 'Long-term partnership', text: 'Our support continues after the certificate: surveillance, extensions, renewals and market entry.' },
 ];
 
 export default function About() {
   return (
     <>
-      <Seo title="About ESC Certification Services" description="ESC Utility Services' certification division helps Indian manufacturers achieve DVGW certification, backed by years of Indo-German utility-sector experience." />
+      <Seo title="About ESC – Official Agent of DVGW CERT GmbH in India" description="ESC Utility Services is the official agent of DVGW CERT GmbH in India and the local point of contact for Indian manufacturers seeking product certification for gas and drinking-water products." />
       <PageHero
         crumbs={[{ label: 'About' }]}
-        eyebrow="About ESC Certification Services"
-        title="German standards expertise. Indian manufacturing insight."
-        text="ESC Utility Services Pvt. Ltd. is an Indo-German company. Our Certification & German Market Access division helps Indian water equipment manufacturers earn the trust of German buyers."
+        eyebrow="About ESC"
+        title="Official agent of DVGW CERT GmbH in India"
+        text="ESC Utility Services Pvt. Ltd. is an Indo-German company. Our Certification & European Market Access division is the local point of contact for Indian manufacturers interested in DVGW CERT's product certification services."
         image="/images/technopark.webp"
         imageAlt="Yamuna building at Technopark, Trivandrum, home of the ESC office"
       />
@@ -26,15 +26,15 @@ export default function About() {
       <section className="section">
         <div className="container-site grid gap-14 lg:grid-cols-2">
           <Reveal>
-            <SectionHeading eyebrow="Company overview" title="A strategic intermediary for certification" />
+            <SectionHeading eyebrow="Company overview" title="Your local point of contact for DVGW CERT" />
             <div className="mt-6 space-y-4 text-body">
               <p>
-                Indian manufacturers produce high-quality valves, pipes, fittings, pumps and meters, but German certification can feel opaque. There are unfamiliar technical rules, German-language bodies, strict hygiene
-                requirements and demanding factory audits.
+                ESC Utility Services Pvt. Ltd. is the official agent of DVGW CERT GmbH in India. Indian manufacturers of gas-related products and products in contact with drinking water can contact us locally for
+                DVGW CERT's product certification services.
               </p>
               <p>
-                ESC closes that gap. We interpret the requirements, prepare and review your documentation, coordinate laboratories and the certification body, prepare your team for audits and support your entry into
-                the German market.
+                The roles are clearly separated. ESC is your local point of contact: we explain the certification, support your application and documentation, and coordinate samples, testing and factory inspections.
+                DVGW CERT GmbH is the certification body: it evaluates the results, takes the certification decision and issues the certificates.
               </p>
             </div>
           </Reveal>
@@ -43,9 +43,9 @@ export default function About() {
             <div className="mt-6 space-y-4 text-body">
               <p>
                 ESC grew out of the need of German utility companies for a dependable partner for data, back-office processes and software. Together with our sister and group companies in Germany, we have supported
-                water utilities for many years, from our office at Technopark in Trivandrum.
+                energy, gas and water utilities for many years, from our office at Technopark in Trivandrum.
               </p>
-              <p>That experience in the German utility world is the foundation of our certification services.</p>
+              <p>That experience in the German utility world is the foundation of our work as DVGW CERT's agent in India.</p>
             </div>
           </Reveal>
         </div>
@@ -57,13 +57,13 @@ export default function About() {
             <IconTile icon={Compass} />
             <h2 className="mt-5 text-h3">Our mission</h2>
             <p className="mt-3 text-body">
-              To make German certification achievable for Indian manufacturers through clear guidance, careful preparation and dependable coordination, so that quality products reach the German market faster.
+              To give Indian manufacturers simple, local access to DVGW CERT's product certification services, so that quality gas and drinking-water products reach the European market faster.
             </p>
           </Reveal>
           <Reveal delay={100} className="card p-8 md:p-10">
             <IconTile icon={Eye} />
             <h2 className="mt-5 text-h3">Our vision</h2>
-            <p className="mt-3 text-body">To be the most trusted Indo-German partner for certification and market access in the European water sector.</p>
+            <p className="mt-3 text-body">To be the most trusted local point of contact in India for certification and market access in the European gas and water sectors.</p>
           </Reveal>
         </div>
       </section>
@@ -71,26 +71,26 @@ export default function About() {
       <section className="section">
         <div className="container-site grid items-center gap-14 lg:grid-cols-2">
           <Reveal>
-            <SectionHeading eyebrow="German market expertise" title="We know what happens after the certificate" />
+            <SectionHeading eyebrow="Market access" title="Certification supports access to the European market" />
             <p className="mt-5 text-body">
-              Certification is only the beginning. German buyers expect German-language documentation, reliable delivery, clear product marking and a responsive technical contact. We help you prepare for all of it.
+              Product certification helps you demonstrate compliance with regulations, directives and standards, primarily for the European Union and secondarily for the German market. We help you understand what your target markets expect.
             </p>
-            <CheckList className="mt-6" items={['Utility and wholesaler expectations', 'Public tender requirements', 'German technical documentation', 'Surveillance and renewal planning']} />
+            <CheckList className="mt-6" items={['Regulatory and technical compliance', 'Product safety, quality and hygiene', 'Market-specific approval requirements', 'Customer confidence and recognition']} />
           </Reveal>
           <Reveal delay={100}>
-            <SectionHeading eyebrow="Industry experience" title="Focused on the water value chain" />
+            <SectionHeading eyebrow="Industry experience" title="Focused on the gas and water value chain" />
             <p className="mt-5 text-body">
-              Our team works with the products that German utilities buy every day, from shut-off valves and PE pipes to meters and treatment equipment. We understand both the technical requirements and the
-              commercial context.
+              Our team works with the products that European gas and water utilities buy every day, from gas appliances, valves and pressure regulators to PE pipes, water meters and treatment equipment.
             </p>
-            <CheckList className="mt-6" items={['Valves, pipes and fittings', 'Pumps and water meters', 'Water treatment equipment', 'Industrial water systems']} />
+            <CheckList className="mt-6" items={['Gas appliances, valves and regulators', 'Gas pipes, fittings and hoses', 'Drinking-water valves, pipes and fittings', 'Pumps, water meters and treatment equipment']} />
           </Reveal>
         </div>
       </section>
 
       <section className="bg-surface section">
         <div className="container-site">
-          <SectionHeading align="center" eyebrow="Partnership approach" title="How we work with manufacturers" />
+          <SectionHeading align="center" eyebrow="Clear roles" title="ESC as agent, DVGW CERT as certification body" />
+          <RolesPanel className="mt-12" />
           <Reveal className="mt-14">
             <IntermediaryDiagram />
           </Reveal>

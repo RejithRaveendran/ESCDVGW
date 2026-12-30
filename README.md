@@ -1,6 +1,6 @@
-# ESC Certification & German Market Access
+# ESC Certification & European Market Access
 
-Website and client portal for the **DVGW Certification & German Market Access** division of ESC Utility Services Pvt. Ltd.
+Website and client portal for the **Certification & European Market Access** division of ESC Utility Services Pvt. Ltd., the official agent of DVGW CERT GmbH in India.
 
 It uses the design system of the ESC corporate website (same navy and red, Manrope and Inter type, cards, buttons, header and footer), so it reads as another ESC division rather than a separate company.
 

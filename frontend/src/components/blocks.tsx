@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Building2, CheckCircle2, Factory, FlaskConical, Minus, Plus, Search } from 'lucide-react';
-import { CATEGORIES, PROCESS, type Faq } from '@/content';
+import { ArrowRight, BadgeCheck, Building2, CheckCircle2, Factory, Minus, Plus, Search } from 'lucide-react';
+import { CATEGORIES, PROCESS, ROLES, SECTORS, type Faq } from '@/content';
 import { cn } from '@/lib/api';
 import { Reveal } from './ui';
 
@@ -38,6 +38,7 @@ export function ProcessTimeline() {
           </span>
           <div className="md:pt-3">
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">Stage {s.n} · {s.duration}</p>
+            <p className="mt-2 inline-flex rounded-full bg-red-50 px-2.5 py-0.5 text-xs font-semibold text-red">{s.who}</p>
             <h3 className="mt-2 text-h3">{s.title}</h3>
             <p className="mt-3 text-body">{s.text}</p>
           </div>
@@ -123,15 +124,17 @@ export function IntermediaryDiagram() {
     <figure>
       <div className="grid items-stretch gap-2 lg:grid-cols-[1fr_auto_1.15fr_auto_1fr]">
         {node(Factory, 'Indian manufacturer', 'Products, factory, documentation')}
-        {link('Documents · Samples')}
+        {link('Enquiry · Documents · Samples')}
         <div className="relative">
-          {node(Building2, 'ESC Certification Services', 'Interpretation · Preparation · Coordination · Tracking', true)}
-          <span className="absolute -top-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-red px-3 py-1 text-[0.65rem] font-semibold uppercase tracking-[0.12em] text-white">Single point of contact</span>
+          {node(Building2, 'ESC – official agent in India', 'Local point of contact · Guidance · Application support · Coordination', true)}
+          <span className="absolute -top-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-red px-3 py-1 text-[0.65rem] font-semibold uppercase tracking-[0.12em] text-white">Local point of contact</span>
         </div>
-        {link('Application · Clarifications')}
-        {node(FlaskConical, 'German certification body & labs', 'Testing · Factory inspection · Certificate')}
+        {link('Application · Communication')}
+        {node(BadgeCheck, 'DVGW CERT GmbH', 'Certification body · Testing programme · Factory inspection · Certificate')}
       </div>
-      <figcaption className="mt-4 text-center text-xs text-muted">ESC acts as the intermediary between Indian manufacturers and German certification bodies and laboratories.</figcaption>
+      <figcaption className="mt-4 text-center text-xs text-muted">
+        ESC is the official agent of DVGW CERT GmbH in India and your local point of contact. DVGW CERT GmbH is the certification body that takes the certification decision and issues the certificate.
+      </figcaption>
     </figure>
   );
 }
@@ -215,9 +218,9 @@ export function ProductFinder() {
   return (
     <div className="card p-6 md:p-8">
       <label htmlFor="finder" className="font-display text-lg font-bold text-navy">
-        Does my product need DVGW certification?
+        Which certification applies to my product?
       </label>
-      <p className="mt-1 text-sm text-muted">Type a product, such as "ball valve", "PE pipe", "water meter" or "softener".</p>
+      <p className="mt-1 text-sm text-muted">Type a product, such as "gas valve", "boiler", "regulator", "PE pipe" or "water meter".</p>
       <div className="relative mt-5">
         <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" aria-hidden />
         <input id="finder" className="field pl-10" placeholder="Search products…" value={q} onChange={(e) => setQ(e.target.value)} autoComplete="off" />
@@ -227,7 +230,7 @@ export function ProductFinder() {
           <p className="text-sm text-muted">
             No direct match.{' '}
             <Link to="/contact?type=assessment" className="font-semibold text-red hover:underline">
-              Ask our consultants
+              Ask ESC
             </Link>{' '}
             and we will check the requirements for your product.
           </p>
@@ -237,7 +240,7 @@ export function ProductFinder() {
             <li key={c.slug}>
               <Link to={`/certification-requirements/${c.slug}`} className="group flex items-center justify-between gap-4 rounded-lg border border-line px-4 py-3 hover:border-navy">
                 <span>
-                  <span className="block text-sm font-semibold text-navy">{c.name}: certification is usually expected for the German market</span>
+                  <span className="block text-sm font-semibold text-navy">{c.name}: {SECTORS.find((x) => x.key === c.sector)?.label} product certification by DVGW CERT</span>
                   <span className="block text-xs text-muted">Typical duration {c.timeline} · {c.standards.length} key rules and standards</span>
                 </span>
                 <ArrowRight className="h-4 w-4 shrink-0 text-red transition-transform group-hover:translate-x-1" />
@@ -246,6 +249,76 @@ export function ProductFinder() {
           ))}
         </ul>
       </div>
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ roles: ESC (agent) vs DVGW CERT (certification body) */
+export function RolesPanel({ className }: { className?: string }) {
+  const col = (title: string, points: string[], accent: boolean, Icon: typeof Building2) => (
+    <div className={cn('rounded-card p-7 md:p-8', accent ? 'bg-navy text-white' : 'border border-line bg-white')}>
+      <span className={cn('flex h-11 w-11 items-center justify-center rounded-lg', accent ? 'bg-red text-white' : 'bg-red-50 text-red')}>
+        <Icon className="h-5 w-5" strokeWidth={1.7} aria-hidden />
+      </span>
+      <h3 className={cn('mt-5 text-lg', accent && 'text-white')}>{title}</h3>
+      <ul className="mt-4 space-y-2.5">
+        {points.map((p) => (
+          <li key={p} className={cn('flex gap-2.5 text-sm', accent ? 'text-white/80' : 'text-body')}>
+            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-red" aria-hidden />
+            {p}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+  return (
+    <div className={cn('grid gap-5 md:grid-cols-2', className)}>
+      {col(ROLES.esc.title, ROLES.esc.points, true, Building2)}
+      {col(ROLES.cert.title, ROLES.cert.points, false, BadgeCheck)}
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ the two certification areas (gas / drinking water) */
+export function SectorCards({ className, withLinks = true }: { className?: string; withLinks?: boolean }) {
+  return (
+    <div className={cn('grid gap-6 lg:grid-cols-2', className)}>
+      {SECTORS.map((sec, i) => (
+        <Reveal key={sec.key} delay={i * 100} className="h-full">
+          <article id={sec.key} className="card flex h-full scroll-mt-28 flex-col p-8">
+            <p className="eyebrow">{`${String.fromCharCode(65 + i)} · ${sec.reference}`}</p>
+            <h3 className="mt-3 text-[1.35rem] leading-snug">Product certification for {sec.title.charAt(0).toLowerCase() + sec.title.slice(1)}</h3>
+            <p className="mt-3 text-muted">{sec.summary}</p>
+            <div className="mt-6 space-y-4 border-t border-line pt-6">
+              {sec.services.map((sv) => (
+                <div key={sv.title}>
+                  <p className="font-display font-bold text-navy">{sv.title}</p>
+                  <ul className="mt-2 space-y-1.5">
+                    {sv.points.map((p) => (
+                      <li key={p} className="flex gap-2 text-sm">
+                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-red" aria-hidden />
+                        {p}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+            <div className="mt-6 flex flex-wrap gap-2">
+              {CATEGORIES.filter((c) => c.sector === sec.key).map((c) => (
+                <Link key={c.slug} to={`/certification-requirements/${c.slug}`} className="rounded-full border border-line-strong px-3 py-1 text-xs font-semibold text-navy hover:border-navy">
+                  {c.name}
+                </Link>
+              ))}
+            </div>
+            {withLinks && (
+              <Link to={`/certification-requirements#${sec.key}`} className="link-arrow mt-auto pt-6">
+                View {sec.label.toLowerCase()} product requirements <ArrowRight className="h-4 w-4" />
+              </Link>
+            )}
+          </article>
+        </Reveal>
+      ))}
     </div>
   );
 }

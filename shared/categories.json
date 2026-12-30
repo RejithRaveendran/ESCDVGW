@@ -1,4 +1,27 @@
 {
+  "sectors": [
+    {
+      "key": "gas",
+      "title": "Gas-related products",
+      "label": "Gas",
+      "reference": "DVGW CERT GmbH: Gas",
+      "summary": "Product certification for gas appliances, gas installation components and gas infrastructure products intended for the European and German markets.",
+      "services": [
+        { "title": "Type examination", "points": ["EU/CE conformity assessment", "According to applicable DVGW / DIN standards", "H₂-Ready certification"] }
+      ]
+    },
+    {
+      "key": "water",
+      "title": "Products in contact with drinking water",
+      "label": "Drinking water",
+      "reference": "DVGW CERT GmbH: Water",
+      "summary": "Product certification for products and materials that come into contact with drinking water in water supply systems and building installations.",
+      "services": [
+        { "title": "Hygiene certification", "points": ["Suitability of materials in contact with drinking water"] },
+        { "title": "Type examination", "points": ["According to applicable DVGW, DIN and EN standards"] }
+      ]
+    }
+  ],
   "commonDocuments": [
     { "key": "company-registration", "title": "Company Registration", "detail": "Certificate of incorporation, GST registration, IEC (Importer-Exporter Code) and the legal address of the manufacturer and every production site." },
     { "key": "product-datasheets", "title": "Product Datasheets", "detail": "Current datasheets for every model and size in scope: nominal sizes (DN), pressure ratings (PN/MOP), temperature range, media and intended application." },
@@ -13,7 +36,135 @@
   ],
   "categories": [
     {
+      "slug": "gas-appliances",
+      "sector": "gas",
+      "name": "Gas Appliances & Burners",
+      "image": "/images/gas-facility.webp",
+      "summary": "Gas-fired boilers, water heaters, burners and other appliances burning gaseous fuels, for the European market.",
+      "products": ["Gas-fired central heating boilers", "Instantaneous and storage water heaters", "Forced-draught gas burners", "Commercial catering appliances", "Gas-fired air heaters"],
+      "standards": [
+        { "code": "Regulation (EU) 2016/426", "title": "Gas Appliances Regulation (GAR) – EU type examination and CE marking of gas appliances and fittings" },
+        { "code": "DIN EN 15502 (series)", "title": "Gas-fired central heating boilers" },
+        { "code": "DIN EN 26", "title": "Gas-fired instantaneous water heaters for the production of domestic hot water" },
+        { "code": "DIN EN 676", "title": "Forced draught burners for gaseous fuels" },
+        { "code": "DIN EN 437", "title": "Test gases, test pressures and appliance categories" },
+        { "code": "DVGW rules – H₂-Ready", "title": "Suitability for hydrogen and hydrogen admixtures, where H₂-Ready certification is requested" }
+      ],
+      "testFocus": ["Safe ignition, combustion and flame supervision", "Emissions and efficiency", "Gas soundness", "Operation with test gases, including hydrogen admixtures", "Electrical safety, marking and instructions"],
+      "extraDocuments": ["Appliance categories, gas families and countries of destination", "Wiring diagrams and description of the control system", "Installation and user instructions in the languages of the destination countries"],
+      "preparation": [
+        "Define the appliance categories, gas families and countries of destination.",
+        "Check that the safety and control devices used in the appliance are already certified.",
+        "Prepare installation and user instructions for each destination country.",
+        "Decide early whether H₂-Ready certification is a goal, as it affects materials and design.",
+        "Plan the conformity assessment of production (for example Module C2, D or E) alongside the type examination."
+      ],
+      "mistakes": [
+        "Using uncertified components such as gas valves or flame supervision devices.",
+        "Unclear appliance categories or countries of destination.",
+        "Instructions not available in the required languages.",
+        "Treating CE marking and DVGW certification as the same thing."
+      ],
+      "timeline": "6–12 months"
+    },
+    {
+      "slug": "gas-valves",
+      "sector": "gas",
+      "name": "Gas Valves & Safety Devices",
+      "image": "/images/gas-facility.webp",
+      "summary": "Manually operated and automatic valves, safety shut-off devices and control devices for gas installations and gas distribution networks.",
+      "products": ["Ball valves for gas installations in buildings", "Valves for gas distribution networks", "Automatic shut-off valves", "Thermally activated shut-off devices", "Multifunctional gas controls"],
+      "standards": [
+        { "code": "DIN EN 331", "title": "Manually operated ball valves and closed-bottom taper plug valves for gas installations in buildings" },
+        { "code": "DIN EN 13774", "title": "Valves for gas distribution systems with maximum operating pressure up to 16 bar" },
+        { "code": "DIN EN 161", "title": "Automatic shut-off valves for gas burners and gas appliances" },
+        { "code": "DIN EN 13611", "title": "Safety and control devices for burners and appliances burning gaseous fuels – general requirements" },
+        { "code": "DIN EN 549", "title": "Rubber materials for seals and diaphragms for gas appliances and gas equipment" },
+        { "code": "DVGW rules – H₂-Ready", "title": "Suitability for hydrogen and hydrogen admixtures, where H₂-Ready certification is requested" }
+      ],
+      "testFocus": ["External and internal tightness", "Operating torque and endurance", "Flow rate and pressure loss", "Resistance to temperature and fire (thermal devices)", "Material suitability, including for hydrogen"],
+      "extraDocuments": ["Seal and elastomer certificates showing resistance to gas", "Endurance and torque test data", "Marking concept and installation instructions"],
+      "preparation": [
+        "Define the product range in scope: types, DN sizes and pressure ratings (MOP). Group them into product families.",
+        "Check that all seals and diaphragms are made of elastomers with evidence of gas resistance.",
+        "Run in-house tightness and endurance pre-tests to the target standard.",
+        "Decide whether H₂-Ready certification is required for your customers.",
+        "Prepare product marking that meets the standard and leaves space for the certification mark."
+      ],
+      "mistakes": [
+        "Using elastomers without evidence of gas resistance.",
+        "Drawings that do not match the samples.",
+        "Grouping too many variants together, so additional samples are requested.",
+        "Underestimating the endurance tests."
+      ],
+      "timeline": "6–10 months"
+    },
+    {
+      "slug": "gas-pressure-regulators",
+      "sector": "gas",
+      "name": "Gas Pressure Regulators",
+      "image": "/images/gas-facility.webp",
+      "summary": "Gas pressure regulators and associated safety devices for gas supply networks, service lines and gas appliances.",
+      "products": ["Service pressure regulators", "District and station regulators", "Safety shut-off devices (slam-shut)", "Safety relief valves", "Appliance pressure regulators"],
+      "standards": [
+        { "code": "DIN EN 334", "title": "Gas pressure regulators for inlet pressures up to 10 MPa (100 bar)" },
+        { "code": "DIN EN 14382", "title": "Gas safety shut-off devices for inlet pressures up to 10 MPa (100 bar)" },
+        { "code": "DIN EN 88-1", "title": "Pressure regulators and associated safety devices for gas appliances – inlet pressures up to 50 kPa" },
+        { "code": "DIN EN 13611", "title": "Safety and control devices for burners and appliances burning gaseous fuels – general requirements" },
+        { "code": "DVGW rules – H₂-Ready", "title": "Suitability for hydrogen and hydrogen admixtures, where H₂-Ready certification is requested" }
+      ],
+      "testFocus": ["Accuracy class and lock-up pressure", "Response of safety devices", "Strength and tightness", "Endurance", "Suitability for hydrogen"],
+      "extraDocuments": ["Performance and flow capacity data", "Spring and setting range tables", "Material certificates for pressure-bearing parts"],
+      "preparation": [
+        "Define the pressure ranges, accuracy classes and sizes in scope.",
+        "Record performance data on a calibrated test rig.",
+        "Collect material certificates for all pressure-bearing parts.",
+        "Document the function of integrated safety devices.",
+        "Decide whether H₂-Ready certification is required for your customers."
+      ],
+      "mistakes": [
+        "Performance data not backed by a calibrated test rig.",
+        "Unclear setting ranges or spring tables.",
+        "Missing traceability for pressure-bearing materials.",
+        "Safety device functions that are not documented."
+      ],
+      "timeline": "6–10 months"
+    },
+    {
+      "slug": "gas-pipes-fittings",
+      "sector": "gas",
+      "name": "Gas Pipes, Fittings & Hoses",
+      "image": "/images/gas-facility.webp",
+      "summary": "PE and metallic pipes, fittings, press connections and flexible hose assemblies for gas distribution and gas installations.",
+      "products": ["PE 80 / PE 100 gas pipes", "PE electrofusion and spigot fittings", "Press fittings for metallic gas pipes", "Corrugated stainless-steel hose assemblies", "Transition fittings"],
+      "standards": [
+        { "code": "DIN EN 1555-2", "title": "Polyethylene (PE) piping systems for the supply of gaseous fuels – pipes" },
+        { "code": "DIN EN 1555-3", "title": "Polyethylene (PE) piping systems for the supply of gaseous fuels – fittings" },
+        { "code": "DVGW GW 335", "title": "Plastic piping systems in gas and water distribution" },
+        { "code": "DVGW VP 614", "title": "Permanent press connections for metallic gas pipes (test specification)" },
+        { "code": "DIN EN 14800", "title": "Corrugated safety metal hose assemblies for the connection of domestic appliances using gaseous fuels" },
+        { "code": "DIN EN 969", "title": "Ductile iron pipes, fittings and accessories for gas pipelines" }
+      ],
+      "testFocus": ["Long-term hydrostatic strength", "Joint tightness and pull-out resistance", "Resistance to gas constituents", "Dimensional conformity and marking", "Suitability for hydrogen"],
+      "extraDocuments": ["Compound / resin approvals and data sheets", "System compatibility matrix (pipes, fittings, tools)", "Batch traceability and marking concept"],
+      "preparation": [
+        "Use a PE compound that already holds the required approvals.",
+        "Define the complete jointing system: pipe, fitting and pressing tool.",
+        "Set up batch traceability from raw material to marking.",
+        "Plan long-term tests early, as they can run for 1,000 hours or more.",
+        "Decide whether H₂-Ready certification is required for your customers."
+      ],
+      "mistakes": [
+        "Switching compound suppliers during certification.",
+        "Testing fittings without defining the compatible pipe and tool system.",
+        "Incomplete marking (material, SDR, batch, date).",
+        "Underestimating long-term tests."
+      ],
+      "timeline": "8–12 months"
+    },
+    {
       "slug": "valves",
+      "sector": "water",
       "name": "Valves",
       "image": "/images/hero-valve.jpg",
       "summary": "Gate, ball, butterfly, check and pressure-reducing valves for drinking water supply, and building installations.",
@@ -44,6 +195,7 @@
     },
     {
       "slug": "pipes",
+      "sector": "water",
       "name": "Pipes",
       "image": "/images/pipes.jpg",
       "summary": "Polyethylene, PVC-U, ductile iron, steel, stainless-steel and multilayer composite pipes for water networks and building installations.",
@@ -75,6 +227,7 @@
     },
     {
       "slug": "fittings",
+      "sector": "water",
       "name": "Fittings",
       "image": "/images/fittings.jpg",
       "summary": "Press, compression, threaded and electrofusion fittings, and pipe connectors for drinking water installations.",
@@ -105,6 +258,7 @@
     },
     {
       "slug": "pumps",
+      "sector": "water",
       "name": "Pumps",
       "image": "/images/pumps.jpg",
       "summary": "Centrifugal, submersible, booster and circulation pumps that come into contact with drinking water in supply systems and buildings.",
@@ -135,6 +289,7 @@
     },
     {
       "slug": "water-meters",
+      "sector": "water",
       "name": "Water Meters",
       "image": "/images/water-meter.jpg",
       "summary": "Mechanical and static (ultrasonic or electromagnetic) cold-water meters for utility billing and sub-metering.",
@@ -165,6 +320,7 @@
     },
     {
       "slug": "water-treatment",
+      "sector": "water",
       "name": "Water Treatment Equipment",
       "image": "/images/water-treatment.jpg",
       "summary": "Point-of-entry filters, softeners, scale-prevention devices, UV disinfection and membrane systems for drinking water.",

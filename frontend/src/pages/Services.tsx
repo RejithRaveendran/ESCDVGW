@@ -2,26 +2,53 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Check } from 'lucide-react';
 import { SERVICES } from '@/content';
 import { CtaBand, IconTile, PageHero, Reveal, SERVICE_ICONS, SectionHeading, Seo } from '@/components/ui';
+import { RolesPanel, SectorCards } from '@/components/blocks';
 
 export default function Services() {
   return (
     <>
       <Seo
-        title="Our Services – DVGW Certification Consulting"
-        description="Certification readiness assessment, documentation support, technical review, gap analysis, testing and certification-body coordination, audit preparation and post-certification support."
+        title="Certification Services – Gas & Drinking Water | DVGW CERT Agent in India"
+        description="Product certification by DVGW CERT GmbH for gas-related products (type examination, EU/CE conformity assessment, DVGW/DIN standards, H₂-Ready) and products in contact with drinking water (hygiene certification, type examination), with ESC as your local point of contact in India."
       />
       <PageHero
-        crumbs={[{ label: 'Services' }]}
-        eyebrow="Our services"
-        title="End-to-end support for every stage of certification"
-        text="Choose the complete package or the individual services you need. Either way, you work with one accountable ESC team."
+        crumbs={[{ label: 'Certification Services' }]}
+        eyebrow="Product certification services"
+        title="DVGW CERT product certification, with a local point of contact in India"
+        text="DVGW CERT GmbH offers product certification for gas-related products and for products in contact with drinking water. As the official agent of DVGW CERT in India, ESC supports you throughout."
         image="/images/lab.jpg"
         imageAlt="Laboratory technician holding a test sample"
       />
 
+      {/* ------------------------------------------------------------ the two certification areas */}
       <section className="section">
         <div className="container-site">
-          <nav aria-label="Services" className="mb-14 flex flex-wrap gap-2">
+          <SectionHeading
+            eyebrow="Certification by DVGW CERT GmbH"
+            title="Two certification areas"
+            text="Certification is carried out by DVGW CERT GmbH, the certification body. The certification and standards that apply to your product are confirmed by DVGW CERT."
+          />
+          <SectorCards className="mt-12" />
+        </div>
+      </section>
+
+      {/* ------------------------------------------------------------ roles */}
+      <section className="bg-surface section">
+        <div className="container-site">
+          <SectionHeading eyebrow="Clear roles" title="ESC as agent, DVGW CERT as certification body" />
+          <RolesPanel className="mt-12" />
+        </div>
+      </section>
+
+      {/* ------------------------------------------------------------ ESC local support */}
+      <section className="section">
+        <div className="container-site">
+          <SectionHeading
+            eyebrow="How ESC supports you"
+            title="Your local point of contact, from enquiry to certificate"
+            text="As the official agent of DVGW CERT GmbH in India, ESC is the first contact for Indian manufacturers and supports them at every stage."
+          />
+          <nav aria-label="Services" className="mt-10 mb-12 flex flex-wrap gap-2">
             {SERVICES.map((s) => (
               <a key={s.key} href={`#${s.key}`} className="rounded-full border border-line-strong px-3.5 py-1.5 text-xs font-semibold text-navy hover:border-navy">
                 {s.title}
@@ -38,7 +65,7 @@ export default function Services() {
                       <IconTile icon={Icon} />
                       <span className="font-display text-sm font-bold text-line-strong">{String(i + 1).padStart(2, '0')}</span>
                     </div>
-                    <h2 className="mt-6 text-[1.35rem] leading-snug">{s.title}</h2>
+                    <h3 className="mt-6 text-[1.35rem] leading-snug">{s.title}</h3>
                     <p className="mt-3 text-muted">{s.short}</p>
                     <ul className="mt-6 grid gap-2.5 border-t border-line pt-6 sm:grid-cols-2">
                       {s.points.map((p) => (
@@ -53,33 +80,14 @@ export default function Services() {
               );
             })}
           </div>
-        </div>
-      </section>
-
-      <section className="bg-surface section">
-        <div className="container-site grid items-center gap-12 lg:grid-cols-2">
-          <SectionHeading
-            eyebrow="Engagement models"
-            title="Flexible ways to work with ESC"
-            text="Start with a fixed-scope readiness assessment and decide on the next step with full cost transparency."
-          />
-          <div className="grid gap-4 sm:grid-cols-3">
-            {[
-              ['Assessment', 'Fixed-scope readiness and feasibility check'],
-              ['Full journey', 'End-to-end project management to certificate'],
-              ['Modular', 'Individual services where you need support'],
-            ].map(([t, d]) => (
-              <div key={t} className="card p-6">
-                <h3 className="text-base">{t}</h3>
-                <p className="mt-2 text-sm text-muted">{d}</p>
-              </div>
-            ))}
+          <div className="mt-10 flex flex-wrap gap-6">
+            <Link to="/certification-process" className="link-arrow">
+              See the 10-stage certification process <ArrowRight className="h-4 w-4" />
+            </Link>
+            <Link to="/market-access" className="link-arrow">
+              How certification supports market access <ArrowRight className="h-4 w-4" />
+            </Link>
           </div>
-        </div>
-        <div className="container-site mt-10">
-          <Link to="/certification-process" className="link-arrow">
-            See how the services fit into the 10-stage process <ArrowRight className="h-4 w-4" />
-          </Link>
         </div>
       </section>
       <CtaBand />

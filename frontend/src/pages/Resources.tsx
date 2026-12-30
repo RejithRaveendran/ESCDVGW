@@ -113,7 +113,7 @@ export default function Resources() {
           )}
         </div>
       </section>
-      <CtaBand title="Want the full white paper or a tailored briefing?" text="Our consultants share practical guidance for your product category and target market." primary={{ label: 'Contact ESC', to: '/contact' }} secondary={null} />
+      <CtaBand title="Want the full white paper or a tailored briefing?" text="ESC shares practical guidance for your product category and target market." primary={{ label: 'Contact ESC', to: '/contact' }} secondary={null} />
     </>
   );
 }
